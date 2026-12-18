@@ -13,75 +13,49 @@ function asNumber(value: unknown): number | undefined {
   return undefined;
 }
 
-function fromRecord(record: Record<string, unknown>): number | undefined {
-  const keys = ['temperature', 'temp', 'temperatureC', 'currentTemperature', 'value'];
-  for (const key of keys) {
-    const parsed = asNumber(record[key]);
-    if (parsed !== undefined) {
-      return parsed;
-    }
-  }
-
-  return undefined;
+function temperatureFromRecord(record: Record<string, unknown>): number | undefined {
+  return asNumber(record.temperature);
 }
 
-function fromArray(items: unknown[]): number | undefined {
+function temperatureFromList(items: unknown[]): number | undefined {
   const first = items[0];
   if (first && typeof first === 'object' && !Array.isArray(first)) {
-    return fromRecord(first as Record<string, unknown>);
+    return temperatureFromRecord(first as Record<string, unknown>);
   }
 
   return undefined;
 }
 
 /**
- * Pull a Celsius temperature from a Mocreo / generic JSON payload.
- * Handles `{ temperature }`, `{ data: { temperature } }`, and sample lists.
+ * Pull a Celsius reading from a Mocreo payload.
+ * Supports `{ temperature }`, `{ data: { temperature } }`, `{ data: [{ temperature }] }`,
+ * and `{ data: { samples: [{ temperature }] } }`.
  */
 export function extractTemperature(payload: unknown): number | undefined {
-  if (payload == null) {
-    return undefined;
-  }
-
-  const direct = asNumber(payload);
-  if (direct !== undefined) {
-    return direct;
-  }
-
-  if (Array.isArray(payload)) {
-    return fromArray(payload);
-  }
-
-  if (typeof payload !== 'object') {
+  if (payload == null || typeof payload !== 'object' || Array.isArray(payload)) {
     return undefined;
   }
 
   const root = payload as Record<string, unknown>;
-  const fromRoot = fromRecord(root);
+  const fromRoot = temperatureFromRecord(root);
   if (fromRoot !== undefined) {
     return fromRoot;
   }
 
   const data = root.data;
   if (Array.isArray(data)) {
-    return fromArray(data);
+    return temperatureFromList(data);
   }
 
   if (data && typeof data === 'object') {
     const dataRecord = data as Record<string, unknown>;
-    const fromData = fromRecord(dataRecord);
+    const fromData = temperatureFromRecord(dataRecord);
     if (fromData !== undefined) {
       return fromData;
     }
 
-    for (const nestedKey of ['samples', 'list', 'records', 'items']) {
-      const nested = dataRecord[nestedKey];
-      if (Array.isArray(nested)) {
-        const fromNested = fromArray(nested);
-        if (fromNested !== undefined) {
-          return fromNested;
-        }
-      }
+    if (Array.isArray(dataRecord.samples)) {
+      return temperatureFromList(dataRecord.samples);
     }
   }
 

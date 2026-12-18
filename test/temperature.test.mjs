@@ -9,6 +9,8 @@ assert.equal(
   22.1,
 );
 assert.equal(extractTemperature({ foo: 1 }), undefined);
+assert.equal(extractTemperature({ value: 99 }), undefined);
+assert.equal(extractTemperature(21.5), undefined);
 
 const v2 = buildPollRequest('https://api.sync-sign.com/v2', 'aa:bb', 1);
 assert.equal(v2.url, 'https://api.sync-sign.com/v2/nodes/aa%3Abb/samples');

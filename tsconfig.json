@@ -6,8 +6,9 @@
       "ES2022"
     ],
     "rootDir": "src",
-    "module": "ES2022",
-    "moduleResolution": "node",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "skipLibCheck": true,
     "strict": true,
     "declaration": true,
     "outDir": "dist",

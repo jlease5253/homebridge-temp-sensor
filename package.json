@@ -7,13 +7,13 @@
   "description": "Simple Temperature Sensor that reads from a Mocreo API",
   "author": "Jake Lease",
   "license": "Apache-2.0",
-    "homepage": "https://github.com/jakelease5253/homebridge-temp-sensor/blob/main/README.md",
+  "homepage": "https://github.com/jlease5253/homebridge-temp-sensor/blob/main/README.md",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jakelease5253/homebridge-temp-sensor.git"
+    "url": "https://github.com/jlease5253/homebridge-temp-sensor.git"
   },
   "bugs": {
-    "url": "https://github.com/jakelease5253/homebridge-temp-sensor/issues"
+    "url": "https://github.com/jlease5253/homebridge-temp-sensor/issues"
   },
   "keywords": [
     "homebridge-plugin",
@@ -30,6 +30,7 @@
     "build": "rimraf ./dist && tsc",
     "lint": "eslint . --max-warnings=0",
     "test": "npm run build && node --test test/temperature.test.mjs",
+    "prepare": "npm run build",
     "prepublishOnly": "npm run lint && npm run build",
     "watch": "npm run build && npm link && nodemon"
   },
