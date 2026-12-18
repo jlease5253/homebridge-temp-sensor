@@ -20,20 +20,6 @@ function temperatureFromList(items) {
     }
     return undefined;
 }
-/** Epoch number, numeric string, or ISO date string; `-Infinity` when unreadable. */
-function recordTime(value) {
-    const numeric = asNumber(value);
-    if (numeric !== undefined) {
-        return numeric;
-    }
-    if (typeof value === 'string') {
-        const parsed = Date.parse(value);
-        if (Number.isFinite(parsed)) {
-            return parsed;
-        }
-    }
-    return -Infinity;
-}
 /**
  * Read the newest entry of a Mocreo v2 samples list:
  * `[{ time, data: { tm } }]`, where `tm` is hundredths of a degree Celsius.
@@ -54,7 +40,7 @@ function temperatureFromRecords(records) {
         if (hundredths === undefined) {
             continue;
         }
-        const time = recordTime(entry.time);
+        const time = asNumber(entry.time) ?? -Infinity;
         if (newest === undefined || time > newestTime) {
             newestTime = time;
             newest = hundredths / 100;
