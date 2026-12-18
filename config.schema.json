@@ -1,7 +1,7 @@
 {
-  "pluginAlias": "Mocreo Temperature Sensor",
-  "pluginType": "platform",
-  "singular": true,
+  "pluginAlias": "TempSensor",
+  "pluginType": "accessory",
+  "singular": false,
   "strictValidation": false,
   "schema": {
     "type": "object",
@@ -10,7 +10,34 @@
         "title": "Name",
         "type": "string",
         "required": true,
-        "default": "Example Dynamic Platform"
+        "default": "Mocreo Temperature"
+      },
+      "apiUrl": {
+        "title": "API URL",
+        "type": "string",
+        "required": true,
+        "default": "https://api.sync-sign.com/v2",
+        "description": "Mocreo Sensor System v2 base (https://api.sync-sign.com/v2) or a full samples URL. Use {nodeId} in the path if you supply a complete endpoint."
+      },
+      "token": {
+        "title": "API Token",
+        "type": "string",
+        "required": true,
+        "description": "Bearer token from the Mocreo / Sync-Sign login API."
+      },
+      "nodeId": {
+        "title": "Node ID",
+        "type": "string",
+        "required": true,
+        "description": "Sensor node ID (often a MAC address)."
+      },
+      "limit": {
+        "title": "Sample limit",
+        "type": "integer",
+        "required": false,
+        "default": 1,
+        "minimum": 1,
+        "description": "How many history samples to request. 1 is enough for the current reading."
       }
     }
   }

@@ -1,6 +1,7 @@
 import { API } from 'homebridge';
-import { TempSensorAccessory } from './accessory';
+import { TempSensorAccessory } from './accessory.js';
+import { PLUGIN_NAME } from './settings.js';
 
-export = (api: API) => {
-  api.registerAccessory('TempSensor', TempSensorAccessory);
+export default (api: API): void => {
+  api.registerAccessory(PLUGIN_NAME, 'TempSensor', TempSensorAccessory);
 };
