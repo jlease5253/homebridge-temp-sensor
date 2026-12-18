@@ -8,6 +8,27 @@ assert.equal(
   extractTemperature({ code: 0, data: { samples: [{ temperature: 22.1 }] } }),
   22.1,
 );
+assert.equal(
+  extractTemperature({
+    code: 200,
+    data: { records: [{ time: 1797611573, data: { tm: -2062 } }] },
+    requestId: 'r1',
+  }),
+  -20.62,
+);
+assert.equal(
+  extractTemperature({
+    data: {
+      records: [
+        { time: 100, data: { tm: 2100 } },
+        { time: 300, data: { tm: 2350 } },
+        { time: 200, data: { hm: 4500 } },
+      ],
+    },
+  }),
+  23.5,
+);
+assert.equal(extractTemperature({ data: { records: [] } }), undefined);
 assert.equal(extractTemperature({ foo: 1 }), undefined);
 assert.equal(extractTemperature({ value: 99 }), undefined);
 assert.equal(extractTemperature(21.5), undefined);

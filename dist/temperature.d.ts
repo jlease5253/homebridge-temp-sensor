@@ -1,7 +1,8 @@
 /**
  * Pull a Celsius reading from a Mocreo payload.
  * Supports `{ temperature }`, `{ data: { temperature } }`, `{ data: [{ temperature }] }`,
- * and `{ data: { samples: [{ temperature }] } }`.
+ * `{ data: { samples: [{ temperature }] } }`,
+ * and `{ data: { records: [{ time, data: { tm } }] } }` (`tm` in hundredths of a degree).
  */
 export declare function extractTemperature(payload: unknown): number | undefined;
 export declare function buildPollRequest(apiUrl: string, nodeId: string, limit: number): {

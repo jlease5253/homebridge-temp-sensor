@@ -27,9 +27,44 @@ function temperatureFromList(items: unknown[]): number | undefined {
 }
 
 /**
+ * Read the newest entry of a Mocreo v2 samples list:
+ * `[{ time, data: { tm } }]`, where `tm` is hundredths of a degree Celsius.
+ */
+function temperatureFromRecords(records: unknown[]): number | undefined {
+  let newestTime = -Infinity;
+  let newest: number | undefined;
+
+  for (const record of records) {
+    if (!record || typeof record !== 'object' || Array.isArray(record)) {
+      continue;
+    }
+
+    const entry = record as Record<string, unknown>;
+    const sample = entry.data;
+    if (!sample || typeof sample !== 'object' || Array.isArray(sample)) {
+      continue;
+    }
+
+    const hundredths = asNumber((sample as Record<string, unknown>).tm);
+    if (hundredths === undefined) {
+      continue;
+    }
+
+    const time = asNumber(entry.time) ?? -Infinity;
+    if (newest === undefined || time > newestTime) {
+      newestTime = time;
+      newest = hundredths / 100;
+    }
+  }
+
+  return newest;
+}
+
+/**
  * Pull a Celsius reading from a Mocreo payload.
  * Supports `{ temperature }`, `{ data: { temperature } }`, `{ data: [{ temperature }] }`,
- * and `{ data: { samples: [{ temperature }] } }`.
+ * `{ data: { samples: [{ temperature }] } }`,
+ * and `{ data: { records: [{ time, data: { tm } }] } }` (`tm` in hundredths of a degree).
  */
 export function extractTemperature(payload: unknown): number | undefined {
   if (payload == null || typeof payload !== 'object' || Array.isArray(payload)) {
@@ -56,6 +91,10 @@ export function extractTemperature(payload: unknown): number | undefined {
 
     if (Array.isArray(dataRecord.samples)) {
       return temperatureFromList(dataRecord.samples);
+    }
+
+    if (Array.isArray(dataRecord.records)) {
+      return temperatureFromRecords(dataRecord.records);
     }
   }
 
