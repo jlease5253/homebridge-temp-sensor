@@ -7,6 +7,7 @@ export const DEFAULT_AUTH_BASE = 'https://api.sync-sign.com/v2';
 const PROVIDER = 'mocreo';
 const REFRESH_AT_LIFETIME_RATIO = 0.8;
 const FALLBACK_ACCESS_MS = 50 * 60 * 1000;
+const AUTH_REQUEST_TIMEOUT_MS = 15_000;
 
 export interface MocreoTokens {
   accessToken: string;
@@ -176,7 +177,7 @@ export class MocreoAuth {
     action: 'login' | 'refresh',
   ): Promise<MocreoTokens | undefined> {
     try {
-      const response = await axios.post(url, body);
+      const response = await axios.post(url, body, { timeout: AUTH_REQUEST_TIMEOUT_MS });
       const tokens = parseAuthPayload(response.data, Date.now());
       if (!tokens) {
         this.log.error(`Mocreo ${action} returned no accessToken/refreshToken`);
@@ -201,10 +202,15 @@ export class MocreoAuth {
 
   private persist(tokens: MocreoTokens): void {
     this.tokens = tokens;
-    const store = this.readStore();
-    store[this.userKey] = tokens;
-    mkdirSync(dirname(this.filePath), { recursive: true });
-    writeFileSync(this.filePath, `${JSON.stringify({ byUser: store }, null, 2)}\n`, { mode: 0o600 });
+    try {
+      const store = this.readStore();
+      store[this.userKey] = tokens;
+      mkdirSync(dirname(this.filePath), { recursive: true });
+      writeFileSync(this.filePath, `${JSON.stringify({ byUser: store }, null, 2)}\n`, { mode: 0o600 });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      this.log.warn(`Could not save Mocreo tokens; using them in memory until restart: ${message}`);
+    }
   }
 
   private readStore(): Record<string, MocreoTokens> {

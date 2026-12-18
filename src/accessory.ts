@@ -140,6 +140,7 @@ export class TempSensorAccessory implements AccessoryPlugin {
         Authorization: `Bearer ${token}`,
       },
       params,
+      timeout: 15_000,
     });
 
     const temperature = extractTemperature(response.data);
