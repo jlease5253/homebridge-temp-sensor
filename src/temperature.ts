@@ -70,9 +70,9 @@ export function buildPollRequest(
   const trimmed = apiUrl.trim();
   const encodedNodeId = encodeURIComponent(nodeId);
 
-  if (trimmed.includes('{nodeId}') || trimmed.includes('{node_id}')) {
+  if (trimmed.includes('{nodeId}')) {
     return {
-      url: trimmed.replaceAll('{nodeId}', encodedNodeId).replaceAll('{node_id}', encodedNodeId),
+      url: trimmed.replaceAll('{nodeId}', encodedNodeId),
       params: { limit },
     };
   }
