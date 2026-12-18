@@ -1,13 +1,13 @@
 {
   "bridge": {
-    "name": "PluginTemplate",
+    "name": "MocreoTempBridge",
     "username": "AA:BB:CC:DD:EE:FF",
     "port": 51826,
     "pin": "031-45-154"
   },
-  "description": "HomeBridge HTTP Status Control",
+  "description": "Homebridge Mocreo temperature sensor",
   "plugins": [
-    "homebridge-plugin-name",
+    "homebridge-temp-sensor",
     "homebridge-config-ui-x"
   ],
   "platforms": [
@@ -21,11 +21,17 @@
       "sudo": false,
       "platform": "config",
       "debug": false
-    },
-    {
-      "name": "homebridge-plugin-name",
-      "platform": "ExampleHomebridgePlugin"
     }
   ],
-  "accessories": []
+  "accessories": [
+    {
+      "accessory": "TempSensor",
+      "name": "Mocreo Temperature",
+      "apiUrl": "https://api.sync-sign.com/v2",
+      "username": "test@example.com",
+      "password": "test-password",
+      "nodeId": "test-node",
+      "limit": 1
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
-  "pluginAlias": "Mocreo Temperature Sensor",
-  "pluginType": "platform",
-  "singular": true,
+  "pluginAlias": "TempSensor",
+  "pluginType": "accessory",
+  "singular": false,
   "strictValidation": false,
   "schema": {
     "type": "object",
@@ -10,8 +10,60 @@
         "title": "Name",
         "type": "string",
         "required": true,
-        "default": "Example Dynamic Platform"
+        "default": "Mocreo Temperature"
+      },
+      "apiUrl": {
+        "title": "API URL",
+        "type": "string",
+        "required": true,
+        "default": "https://api.sync-sign.com/v2",
+        "description": "Mocreo Sensor System v2 base (https://api.sync-sign.com/v2) or a full samples URL. Use {nodeId} in the path if you supply a complete endpoint."
+      },
+      "username": {
+        "title": "Mocreo username",
+        "type": "string",
+        "required": true,
+        "description": "Mocreo Sensor App email. Used to obtain and refresh access tokens."
+      },
+      "password": {
+        "title": "Mocreo password",
+        "type": "string",
+        "format": "password",
+        "required": true,
+        "description": "Mocreo Sensor App password. Stored in Homebridge config; tokens are refreshed automatically."
+      },
+      "nodeId": {
+        "title": "Node ID",
+        "type": "string",
+        "required": true,
+        "description": "Sensor node ID (often a MAC address)."
+      },
+      "limit": {
+        "title": "Sample limit",
+        "type": "integer",
+        "required": false,
+        "default": 1,
+        "minimum": 1,
+        "description": "How many history samples to request. 1 is enough for the current reading."
+      },
+      "token": {
+        "title": "Access token (optional)",
+        "type": "string",
+        "required": false,
+        "description": "Only used if username/password are omitted. Tokens expire; prefer username and password."
       }
     }
-  }
+  },
+  "layout": [
+    "name",
+    "apiUrl",
+    "username",
+    {
+      "key": "password",
+      "type": "password"
+    },
+    "nodeId",
+    "limit",
+    "token"
+  ]
 }
