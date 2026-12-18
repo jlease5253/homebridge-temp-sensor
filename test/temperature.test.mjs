@@ -28,6 +28,18 @@ assert.equal(
   }),
   23.5,
 );
+assert.equal(
+  extractTemperature({
+    data: {
+      records: [
+        { time: '2026-12-18T10:00:00Z', data: { tm: 100 } },
+        { time: '2026-12-18T12:00:00Z', data: { tm: 300 } },
+        { time: '2026-12-18T11:00:00Z', data: { tm: 200 } },
+      ],
+    },
+  }),
+  3,
+);
 assert.equal(extractTemperature({ data: { records: [] } }), undefined);
 assert.equal(extractTemperature({ foo: 1 }), undefined);
 assert.equal(extractTemperature({ value: 99 }), undefined);
