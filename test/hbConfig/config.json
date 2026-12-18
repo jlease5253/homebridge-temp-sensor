@@ -28,7 +28,8 @@
       "accessory": "TempSensor",
       "name": "Mocreo Temperature",
       "apiUrl": "https://api.sync-sign.com/v2",
-      "token": "test-token",
+      "username": "test@example.com",
+      "password": "test-password",
       "nodeId": "test-node",
       "limit": 1
     }

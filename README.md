@@ -27,7 +27,8 @@ In Homebridge UI, add **TempSensor**, or put this in `config.json` under `access
   "accessory": "TempSensor",
   "name": "Mocreo Temperature",
   "apiUrl": "https://api.sync-sign.com/v2",
-  "token": "YOUR_BEARER_TOKEN",
+  "username": "YOUR_MOCREO_EMAIL",
+  "password": "YOUR_MOCREO_PASSWORD",
   "nodeId": "YOUR_NODE_ID",
   "limit": 1
 }
@@ -36,9 +37,11 @@ In Homebridge UI, add **TempSensor**, or put this in `config.json` under `access
 | Field | Meaning |
 | --- | --- |
 | `apiUrl` | Sensor System v2 base (`https://api.sync-sign.com/v2`) or a full samples URL. `{nodeId}` in the path is substituted. |
-| `token` | Bearer token from Mocreo / Sync-Sign login. |
+| `username` / `password` | Mocreo Sensor App login. The plugin logs in, refreshes the access token at about 80% of its lifetime, and retries once on HTTP 401. |
 | `nodeId` | Sensor node ID (often a MAC address). |
 | `limit` | History samples to fetch. `1` is enough for the live reading. |
+
+Access and refresh tokens are saved under the Homebridge storage directory as `homebridge-temp-sensor-auth.json` (mode `600`). Passwords stay in `config.json` only. You should not need to paste a Bearer token again after setup.
 
 The plugin polls every 5 minutes and reports **Celsius** to HomeKit. Apple Home converts to Fahrenheit if your phone is set that way.
 
@@ -48,7 +51,7 @@ The plugin polls every 5 minutes and reports **Celsius** to HomeKit. Apple Home 
 2. If this bridge is not paired yet, open **Home → Add Accessory** and scan the Homebridge QR / enter the bridge PIN.
 3. After pairing (or after a restart of an already-paired bridge), **Mocreo Temperature** should appear as a temperature sensor.
 
-If the tile stays missing, check the Homebridge log for `Initializing accessory` and `Updated temperature`. A missing `token` / `apiUrl`, or a 401 from Mocreo, will keep the reading at 0°C until a poll succeeds.
+If the tile stays missing, check the Homebridge log for `Initializing accessory`, `Mocreo token login succeeded`, and `Updated temperature`. Failed login/refresh or a missing `apiUrl` will keep the reading at 0°C until a poll succeeds.
 
 ## Develop
 

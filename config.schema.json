@@ -19,11 +19,18 @@
         "default": "https://api.sync-sign.com/v2",
         "description": "Mocreo Sensor System v2 base (https://api.sync-sign.com/v2) or a full samples URL. Use {nodeId} in the path if you supply a complete endpoint."
       },
-      "token": {
-        "title": "API Token",
+      "username": {
+        "title": "Mocreo username",
         "type": "string",
         "required": true,
-        "description": "Bearer token from the Mocreo / Sync-Sign login API."
+        "description": "Mocreo Sensor App email. Used to obtain and refresh access tokens."
+      },
+      "password": {
+        "title": "Mocreo password",
+        "type": "string",
+        "format": "password",
+        "required": true,
+        "description": "Mocreo Sensor App password. Stored in Homebridge config; tokens are refreshed automatically."
       },
       "nodeId": {
         "title": "Node ID",
@@ -38,7 +45,25 @@
         "default": 1,
         "minimum": 1,
         "description": "How many history samples to request. 1 is enough for the current reading."
+      },
+      "token": {
+        "title": "Access token (optional)",
+        "type": "string",
+        "required": false,
+        "description": "Only used if username/password are omitted. Tokens expire; prefer username and password."
       }
     }
-  }
+  },
+  "layout": [
+    "name",
+    "apiUrl",
+    "username",
+    {
+      "key": "password",
+      "type": "password"
+    },
+    "nodeId",
+    "limit",
+    "token"
+  ]
 }
