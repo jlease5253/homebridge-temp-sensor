@@ -2,7 +2,7 @@
   "name": "homebridge-mocreo-temp-sensor",
   "displayName": "Mocreo Temperature Sensor",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Simple Temperature Sensor that reads from a Mocreo API",
   "author": "Jake Lease",
   "license": "Apache-2.0",
