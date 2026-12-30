@@ -1,0 +1,55 @@
+name: Publish
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Use npm 11.5.1 or later
+        run: npm install -g npm@^11.5.1
+
+      - name: Publish to npm when this version is new
+        run: |
+          set -euo pipefail
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+
+          set +e
+          VIEW_OUTPUT="$(npm view "$NAME" version 2>&1)"
+          VIEW_STATUS=$?
+          set -e
+
+          if [ "$VIEW_STATUS" -ne 0 ]; then
+            if echo "$VIEW_OUTPUT" | grep -q 'E404'; then
+              echo "Package $NAME is not on npm yet. First version is published by hand (JL-122). Skipping."
+              exit 0
+            fi
+            echo "$VIEW_OUTPUT"
+            exit "$VIEW_STATUS"
+          fi
+
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "Version $VERSION of $NAME is already on npm. Skipping."
+            exit 0
+          fi
+
+          npm ci
+          npm run lint
+          npm run compile
+          npm publish --access public
