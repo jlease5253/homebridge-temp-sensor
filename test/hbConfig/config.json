@@ -7,7 +7,7 @@
   },
   "description": "Homebridge Mocreo temperature sensor",
   "plugins": [
-    "homebridge-temp-sensor",
+    "homebridge-mocreo-temp-sensor",
     "homebridge-config-ui-x"
   ],
   "platforms": [
