@@ -1,5 +1,5 @@
 {
-  "name": "homebridge-temp-sensor",
+  "name": "homebridge-mocreo-temp-sensor",
   "displayName": "Mocreo Temperature Sensor",
   "type": "module",
   "version": "1.0.0",
@@ -9,7 +9,7 @@
   "homepage": "https://github.com/jlease5253/homebridge-temp-sensor/blob/main/README.md",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jlease5253/homebridge-temp-sensor.git"
+    "url": "git+https://github.com/jlease5253/homebridge-temp-sensor.git"
   },
   "bugs": {
     "url": "https://github.com/jlease5253/homebridge-temp-sensor/issues"
@@ -17,7 +17,7 @@
   "keywords": [
     "homebridge-plugin",
     "temperature-sensor",
-    "homebridge-temp-sensor",
+    "homebridge-mocreo-temp-sensor",
     "Mocreo"
   ],
   "main": "dist/index.js",
