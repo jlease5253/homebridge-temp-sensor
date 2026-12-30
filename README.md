@@ -4,18 +4,18 @@ Exposes a Mocreo Sensor System temperature node as a HomeKit temperature sensor 
 
 ## Install on your Homebridge host
 
-Install from npm. In the Homebridge UI, open **Plugins**, search for `homebridge-temp-sensor`, and install it. Later updates come through the Homebridge UI **Update** button.
+Install from npm. In the Homebridge UI, open **Plugins**, search for `homebridge-mocreo-temp-sensor`, and install it. Later updates come through the Homebridge UI **Update** button.
 
 You can also install from the command line:
 
 ```shell
-npm install -g homebridge-temp-sensor
+npm install -g homebridge-mocreo-temp-sensor
 ```
 
 or:
 
 ```shell
-hb-service add homebridge-temp-sensor
+hb-service add homebridge-mocreo-temp-sensor
 ```
 
 On **macOS**, `hb-service add` is not supported (`Plugin management is not supported on your platform using hb-service`). Use the global npm command, then `hb-service restart`. Use the same Node.js binary Homebridge uses (`which node` / `which npm`).

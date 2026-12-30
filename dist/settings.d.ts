@@ -5,4 +5,4 @@ export declare const PLATFORM_NAME = "Mocreo Temperature Sensor";
 /**
  * This must match the name of your plugin as defined the package.json `name` property
  */
-export declare const PLUGIN_NAME = "homebridge-temp-sensor";
+export declare const PLUGIN_NAME = "homebridge-mocreo-temp-sensor";
