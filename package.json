@@ -27,11 +27,11 @@
     "homebridge": "^1.8.0 || ^2.0.0-beta.0"
   },
   "scripts": {
-    "build": "rimraf ./dist && tsc",
+    "compile": "rimraf ./dist && tsc",
     "lint": "eslint . --max-warnings=0",
-    "test": "npm run build && node --test test/*.test.mjs",
-    "prepublishOnly": "npm run lint && npm run build",
-    "watch": "npm run build && npm link && nodemon"
+    "test": "npm run compile && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run lint && npm run compile",
+    "watch": "npm run compile && npm link && nodemon"
   },
   "dependencies": {
     "axios": "^1.6.7",

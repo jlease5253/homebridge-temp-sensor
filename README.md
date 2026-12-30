@@ -60,7 +60,7 @@ If the tile stays missing, check the Homebridge log for `Initializing accessory`
 
 ```shell
 npm install
-npm run build
+npm run compile
 npm test
 ```
 

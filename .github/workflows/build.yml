@@ -26,7 +26,7 @@ jobs:
         run: npm run lint
 
       - name: Build the project
-        run: npm run build
+        run: npm run compile
 
       - name: List, audit, fix outdated dependencies and build again
         run: |
@@ -34,4 +34,4 @@ jobs:
           npm audit || true  # ignore failures
           npm audit fix || true
           npm list --outdated
-          npm run build
+          npm run compile
